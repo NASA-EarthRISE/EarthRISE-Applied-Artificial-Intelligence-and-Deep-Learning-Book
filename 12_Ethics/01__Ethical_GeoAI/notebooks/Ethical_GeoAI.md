@@ -27,7 +27,7 @@ author:
 license: "CC BY 4.0"
 ---
 
-# 11.1 Guidelines for Ethically Applied GeoAI with End-users using Earth Observation and Geospatial Data
+# 12.1 Guidelines for Ethically Applied GeoAI with End-users using Earth Observation and Geospatial Data
 
 ::: {.content-visible when-format="pdf"}
 **Authors:** Morgan A. Crowley `\orcidlink{0000-0001-5946-529X}`{=latex}, Erin Trochim `\orcidlink{0000-0002-2225-4955}`{=latex}, Gabriela Gongora-Svartzman `\orcidlink{0000-0002-2299-2990}`{=latex}, Julia Harvie `\orcidlink{0009-0004-7463-0176}`{=latex}, Karlee Zammit `\orcidlink{0009-0007-4454-1051}`{=latex}, Colin B. McFayden `\orcidlink{0000-0001-9471-9822}`{=latex}

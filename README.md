@@ -17,7 +17,7 @@ The NASA EarthRISE program harnesses NASA Earth Action capabilities to deliver t
 ## Book Outline
 
 * [Introduction](index.md)
-* **2. Data Preparation** *(coming soon)*
+* [2. Data Preparation](02_Data_Preparation/)
 * **3. Semantic Segmentation**
   * [3.1 Crop Mapping - Rice Mapping in Bhutan with U-Net](03_Semantic_Segmentation/01__Crop_Mapping/)
   * [3.2 Selective Logging Detection with Very-High Resolution Imagery](03_Semantic_Segmentation/02__Selective_Logging_Detection/)
@@ -27,15 +27,17 @@ The NASA EarthRISE program harnesses NASA Earth Action capabilities to deliver t
   * [5.1 Soybean Yield Prediction](05_Time_Series/01__Soybean_Yield_Prediction/)
 * **6. Ecological Process Simulation**
   * [6.1 Active Fire Detection with Bayesian Neural Networks](06_Eco_Process_Sim/01__Active_Fire_Detection/)
+  * [6.2 Autoencoders for Studying Urban Heat](06_Eco_Process_Sim/02__Autoencoders_Urban_Heat/)
 * **7. Transfer Learning** *(coming soon)*
 * **8. Fusion** *(coming soon)*
 * **9. Downscaling** *(coming soon)*
 * **10. Future of Deep Learning and Foundation Models**
   * [10.1 Evaluating Foundation Models Trained with Earth Observation Data](10_Future/01__Evaluating_Foundation_Models_Trained_with_Earth_Observation_Data/)
   * [10.2 Comprehensive EOFM Benchmarking](10_Future/02__Comprehensive_EOFM_Benchmarking/)
-* **11. Ethics**
-  * [11.1 Guidelines for Ethically Applied GeoAI](11_Ethics/01__Ethical_GeoAI/)
-* **12. Conclusions** *(coming soon)*
+* **11. Agentic AI for Geospatial Modeling** *(coming soon)*
+* **12. Ethics**
+  * [12.1 Guidelines for Ethically Applied GeoAI](12_Ethics/01__Ethical_GeoAI/)
+* [13. Conclusions](13_Conclusions/)
 
 ---
 
