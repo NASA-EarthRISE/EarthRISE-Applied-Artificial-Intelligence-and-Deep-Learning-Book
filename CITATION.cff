@@ -4,7 +4,7 @@ type: book
 title: "EarthRISE Applied Artificial Intelligence and Deep Learning Book"
 abstract:
   A practitioner's guide to applied deep learning for Earth observation,
-  produced by the NASA EarthRISE program and the Geospatial-Artificial
+  produced by the NASA EarthRISE project and the Geospatial-Artificial
   Intelligence Working Group. Chapters pair conceptual background with
   executable Jupyter notebooks across NASA Earth Action thematic areas
   including agriculture, forestry, water resources, urban environments,

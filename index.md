@@ -20,7 +20,7 @@ Figures and maps in this handbook contain material from: Google Maps data: Image
 </p>
 
 <p style="font-size:0.85em; color:#404040;">
-EarthRISE Program Office<br>
+EarthRISE Project Office<br>
 National Space Science and Technology Center<br>
 320 Sparkman Drive, Huntsville, AL 35805
 </p>
@@ -113,7 +113,7 @@ Taken together, these sessions document not just the group's contributions to th
 
 ## Acknowledgements
 
-We are deeply grateful to NASA Headquarters and the NASA EarthRISE Program for their vision and sustained commitment to open, community-driven capacity building. In particular, we wish to thank Natasha Sadoff (NASA Headquarters), Dan Irwin (EarthRISE Program Manager), Eric Anderson (EarthRISE Deputy Program Manager), Brent Roberts (EarthRISE Chief Scientist), Ashutosh Limaye (NASA Headquarters), and Nancy Searby (NASA Headquarters Retired).
+We are deeply grateful to NASA Headquarters and the NASA EarthRISE Project for their vision and sustained commitment to open, community-driven capacity building. In particular, we wish to thank Natasha Sadoff (NASA Headquarters), Dan Irwin (EarthRISE Project Manager), Eric Anderson (EarthRISE Deputy Project Manager), Brent Roberts (EarthRISE Chief Scientist), Ashutosh Limaye (NASA Headquarters), and Nancy Searby (NASA Headquarters Retired).
 
 We also wish to extend special thanks to Tyler Erickson (VorGeo), Jeff Cardille (McGill University), Qiusheng Wu (University of Tennessee, Knoxville), and Nick Clinton (Google) for their early insight, encouragement, and contributions that helped shape the direction of this work.
 
@@ -127,7 +127,7 @@ Above all, we thank the readers and practitioners who engage with this material,
 
 <img src="Images/Tim_img_410_410.png" width="200"/>
 
-**Tim Mayer** <a href="https://orcid.org/0000-0001-9489-9392"><img src="https://orcid.org/sites/default/files/images/orcid_16x16.png"/></a> is a Research Scientist at the University of Alabama in Huntsville and Lead Data Scientist of the NASA EarthRISE program. Tim has worked at the intersection of applied research and Geospatial Artificial Intelligence for over a decade with NASA. Tim co-leads the Geospatial Artificial Intelligence Working Group. His primary research interest surrounds the applied intersection of Ecology and advanced deep learning techniques.
+**Tim Mayer** <a href="https://orcid.org/0000-0001-9489-9392"><img src="https://orcid.org/sites/default/files/images/orcid_16x16.png"/></a> is a Research Scientist at the University of Alabama in Huntsville and Lead Data Scientist of the NASA EarthRISE Project. Tim has worked at the intersection of applied research and Geospatial Artificial Intelligence for over a decade with NASA. Tim co-leads the Geospatial Artificial Intelligence Working Group. His primary research interest surrounds the applied intersection of Ecology and advanced deep learning techniques.
 
 ---
 
