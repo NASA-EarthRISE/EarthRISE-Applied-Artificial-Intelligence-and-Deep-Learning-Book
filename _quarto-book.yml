@@ -30,9 +30,9 @@ book:
       chapters:
         - 10_Future/01__Evaluating_Foundation_Models_Trained_with_Earth_Observation_Data/notebooks/Chapter_Practical_EOFM_Evaluation.ipynb
         - 10_Future/02__Comprehensive_EOFM_Benchmarking/notebooks/Chapter_Comprehensive_EOFM_Benchmarking.ipynb
-    - part: "11. Agentic AI for Geospatial Modeling (coming soon)"
+    - part: "11. Agentic AI for Geospatial Modeling"
       chapters:
-        - 11_Agentic_AI/index.md
+        - 11_Agentic_AI/01__Wildfire_Monitoring_LLM_Agents/notebooks/LLM_Agents_for_EO_Notebook.ipynb
     - part: "12. Ethics"
       chapters:
         - 12_Ethics/01__Ethical_GeoAI/notebooks/Ethical_GeoAI.md
