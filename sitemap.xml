@@ -2,82 +2,82 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nasa-earthrise.github.io/EarthRISE-Applied-Artificial-Intelligence-and-Deep-Learning-Book/index.html</loc>
-    <lastmod>2026-12-04T19:37:27.514Z</lastmod>
+    <lastmod>2026-12-04T22:12:41.391Z</lastmod>
   </url>
   <url>
     <loc>https://nasa-earthrise.github.io/EarthRISE-Applied-Artificial-Intelligence-and-Deep-Learning-Book/02_Data_Preparation/index.html</loc>
-    <lastmod>2026-12-04T19:37:26.891Z</lastmod>
+    <lastmod>2026-12-04T22:12:40.684Z</lastmod>
   </url>
   <url>
     <loc>https://nasa-earthrise.github.io/EarthRISE-Applied-Artificial-Intelligence-and-Deep-Learning-Book/03_Semantic_Segmentation/01__Crop_Mapping/notebooks/Rice_Mapping_Bhutan_2021.html</loc>
-    <lastmod>2026-12-04T19:37:26.955Z</lastmod>
+    <lastmod>2026-12-04T22:12:40.759Z</lastmod>
   </url>
   <url>
     <loc>https://nasa-earthrise.github.io/EarthRISE-Applied-Artificial-Intelligence-and-Deep-Learning-Book/03_Semantic_Segmentation/02__Selective_Logging_Detection/notebooks/Selective_Logging_Detection.html</loc>
-    <lastmod>2026-12-04T19:37:27.078Z</lastmod>
+    <lastmod>2026-12-04T22:12:40.898Z</lastmod>
   </url>
   <url>
     <loc>https://nasa-earthrise.github.io/EarthRISE-Applied-Artificial-Intelligence-and-Deep-Learning-Book/03_Semantic_Segmentation/03__Clay_Deforestation_Segmentation_Model/notebooks/ClayDeforestationv3.html</loc>
-    <lastmod>2026-12-04T19:37:27.170Z</lastmod>
+    <lastmod>2026-12-04T22:12:40.999Z</lastmod>
   </url>
   <url>
     <loc>https://nasa-earthrise.github.io/EarthRISE-Applied-Artificial-Intelligence-and-Deep-Learning-Book/04_Object_Detection/index.html</loc>
-    <lastmod>2026-12-04T19:37:27.175Z</lastmod>
+    <lastmod>2026-12-04T22:12:41.005Z</lastmod>
   </url>
   <url>
     <loc>https://nasa-earthrise.github.io/EarthRISE-Applied-Artificial-Intelligence-and-Deep-Learning-Book/05_Time_Series/01__Soybean_Yield_Prediction/notebooks/Crop_yield_estimationR4.html</loc>
-    <lastmod>2026-12-04T19:37:27.177Z</lastmod>
+    <lastmod>2026-12-04T22:12:41.005Z</lastmod>
   </url>
   <url>
     <loc>https://nasa-earthrise.github.io/EarthRISE-Applied-Artificial-Intelligence-and-Deep-Learning-Book/06_Eco_Process_Sim/01__Active_Fire_Detection/notebooks/BNN_Active_Fire_Detection.html</loc>
-    <lastmod>2026-12-04T19:37:27.219Z</lastmod>
+    <lastmod>2026-12-04T22:12:41.056Z</lastmod>
   </url>
   <url>
     <loc>https://nasa-earthrise.github.io/EarthRISE-Applied-Artificial-Intelligence-and-Deep-Learning-Book/06_Eco_Process_Sim/02__Autoencoders_Urban_Heat/notebooks/Autoencoders_Urban_Heat.html</loc>
-    <lastmod>2026-12-04T19:37:27.229Z</lastmod>
+    <lastmod>2026-12-04T22:12:41.068Z</lastmod>
   </url>
   <url>
     <loc>https://nasa-earthrise.github.io/EarthRISE-Applied-Artificial-Intelligence-and-Deep-Learning-Book/07_Transfer_Learning/index.html</loc>
-    <lastmod>2026-12-04T19:37:27.302Z</lastmod>
+    <lastmod>2026-12-04T22:12:41.151Z</lastmod>
   </url>
   <url>
     <loc>https://nasa-earthrise.github.io/EarthRISE-Applied-Artificial-Intelligence-and-Deep-Learning-Book/08_Fusion/index.html</loc>
-    <lastmod>2026-12-04T19:37:27.302Z</lastmod>
+    <lastmod>2026-12-04T22:12:41.151Z</lastmod>
   </url>
   <url>
     <loc>https://nasa-earthrise.github.io/EarthRISE-Applied-Artificial-Intelligence-and-Deep-Learning-Book/09_Downscaling/index.html</loc>
-    <lastmod>2026-12-04T19:37:27.302Z</lastmod>
+    <lastmod>2026-12-04T22:12:41.151Z</lastmod>
   </url>
   <url>
     <loc>https://nasa-earthrise.github.io/EarthRISE-Applied-Artificial-Intelligence-and-Deep-Learning-Book/10_Future/01__Evaluating_Foundation_Models_Trained_with_Earth_Observation_Data/notebooks/Chapter_Practical_EOFM_Evaluation.html</loc>
-    <lastmod>2026-12-04T19:37:27.304Z</lastmod>
+    <lastmod>2026-12-04T22:12:41.152Z</lastmod>
   </url>
   <url>
     <loc>https://nasa-earthrise.github.io/EarthRISE-Applied-Artificial-Intelligence-and-Deep-Learning-Book/10_Future/02__Comprehensive_EOFM_Benchmarking/notebooks/Chapter_Comprehensive_EOFM_Benchmarking.html</loc>
-    <lastmod>2026-12-04T19:37:27.348Z</lastmod>
+    <lastmod>2026-12-04T22:12:41.201Z</lastmod>
   </url>
   <url>
     <loc>https://nasa-earthrise.github.io/EarthRISE-Applied-Artificial-Intelligence-and-Deep-Learning-Book/11_Agentic_AI/01__Wildfire_Monitoring_LLM_Agents/notebooks/LLM_Agents_for_EO_Notebook.html</loc>
-    <lastmod>2026-12-04T19:37:27.468Z</lastmod>
+    <lastmod>2026-12-04T22:12:41.340Z</lastmod>
   </url>
   <url>
     <loc>https://nasa-earthrise.github.io/EarthRISE-Applied-Artificial-Intelligence-and-Deep-Learning-Book/12_Ethics/01__Ethical_GeoAI/notebooks/Ethical_GeoAI.html</loc>
-    <lastmod>2026-12-04T19:37:27.497Z</lastmod>
+    <lastmod>2026-12-04T22:12:41.372Z</lastmod>
   </url>
   <url>
     <loc>https://nasa-earthrise.github.io/EarthRISE-Applied-Artificial-Intelligence-and-Deep-Learning-Book/13_Conclusions/index.html</loc>
-    <lastmod>2026-12-04T19:37:27.499Z</lastmod>
+    <lastmod>2026-12-04T22:12:41.375Z</lastmod>
   </url>
   <url>
     <loc>https://nasa-earthrise.github.io/EarthRISE-Applied-Artificial-Intelligence-and-Deep-Learning-Book/citing.html</loc>
-    <lastmod>2026-12-04T19:37:27.514Z</lastmod>
+    <lastmod>2026-12-04T22:12:41.391Z</lastmod>
   </url>
   <url>
     <loc>https://nasa-earthrise.github.io/EarthRISE-Applied-Artificial-Intelligence-and-Deep-Learning-Book/references.html</loc>
-    <lastmod>2026-12-04T19:37:27.514Z</lastmod>
+    <lastmod>2026-12-04T22:12:41.391Z</lastmod>
   </url>
   <url>
     <loc>https://nasa-earthrise.github.io/EarthRISE-Applied-Artificial-Intelligence-and-Deep-Learning-Book/Applied-Artificial-Intelligence-and-Deep-Learning-Book.pdf</loc>
-    <lastmod>2026-12-04T19:42:28.350Z</lastmod>
+    <lastmod>2026-12-04T22:18:58.668Z</lastmod>
   </url>
 </urlset>
