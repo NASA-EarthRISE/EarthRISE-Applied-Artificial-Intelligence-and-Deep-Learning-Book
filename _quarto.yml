@@ -65,6 +65,8 @@ format:
       output-fold: false
       keep-tex: false
       fig-format: png
+      include-before-body:
+        - _includes/authors_frontmatter.tex
       header-includes:
         - \usepackage{graphicx}
         - \usepackage{orcidlink}

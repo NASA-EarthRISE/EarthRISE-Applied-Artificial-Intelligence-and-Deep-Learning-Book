@@ -31,3 +31,7 @@ scripts/zenodo/zenodo_summary.sandbox.json
 
 # Notebook-downloaded training data
 03_Semantic_Segmentation/01__Crop_Mapping/notebooks/content/
+
+# generated STRIVES author page (scripts/build_author_tables.py) - must be committed
+!_includes/authors_frontmatter.tex
+scripts/affiliation_report.csv
