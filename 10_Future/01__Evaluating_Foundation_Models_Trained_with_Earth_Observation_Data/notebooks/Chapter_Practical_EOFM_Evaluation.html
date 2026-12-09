@@ -91,9 +91,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-2dc6b4016d96b46f28718d0c48cade65.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../site_libs/bootstrap/bootstrap-dark-b3dafd8cc5e5d05e6459be86de5c37a4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../site_libs/bootstrap/bootstrap-2dc6b4016d96b46f28718d0c48cade65.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-c516fe3a98a340f3a6be26da9bacbb99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-7374b896a277eb21a55fdb3f6d283022.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-c516fe3a98a340f3a6be26da9bacbb99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1442,84 +1442,46 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb45-3"><a href="#cb45-3" aria-label="3"></a><span class="im">from</span> claymodel.module <span class="im">import</span> ClayMAEModule</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The tile size for Prithvi was 256. For Clay, it is 224, so we will need to re-create our stacked dataset using that value.</p>
-<div id="a8cfebe7-e73f-4709-845f-87231c2826ce" class="cell">
-<details open="" class="code-fold">
-<summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-label="1"></a><span class="co"># Create bounds in projection</span></span>
-<span id="cb46-2"><a href="#cb46-2" aria-label="2"></a>size <span class="op">=</span> <span class="dv">224</span></span>
-<span id="cb46-3"><a href="#cb46-3" aria-label="3"></a>gsd <span class="op">=</span> <span class="dv">30</span></span>
-<span id="cb46-4"><a href="#cb46-4" aria-label="4"></a>bounds <span class="op">=</span> (</span>
-<span id="cb46-5"><a href="#cb46-5" aria-label="5"></a>    coords[<span class="dv">0</span>] <span class="op">-</span> (size <span class="op">*</span> gsd) <span class="op">//</span> <span class="dv">2</span>,</span>
-<span id="cb46-6"><a href="#cb46-6" aria-label="6"></a>    coords[<span class="dv">1</span>] <span class="op">-</span> (size <span class="op">*</span> gsd) <span class="op">//</span> <span class="dv">2</span>,</span>
-<span id="cb46-7"><a href="#cb46-7" aria-label="7"></a>    coords[<span class="dv">0</span>] <span class="op">+</span> (size <span class="op">*</span> gsd) <span class="op">//</span> <span class="dv">2</span>,</span>
-<span id="cb46-8"><a href="#cb46-8" aria-label="8"></a>    coords[<span class="dv">1</span>] <span class="op">+</span> (size <span class="op">*</span> gsd) <span class="op">//</span> <span class="dv">2</span>,</span>
-<span id="cb46-9"><a href="#cb46-9" aria-label="9"></a>)</span>
-<span id="cb46-10"><a href="#cb46-10" aria-label="10"></a></span>
-<span id="cb46-11"><a href="#cb46-11" aria-label="11"></a><span class="co"># Retrieve the pixel values, for the bounding box in</span></span>
-<span id="cb46-12"><a href="#cb46-12" aria-label="12"></a><span class="co"># the target projection. In this example we use the</span></span>
-<span id="cb46-13"><a href="#cb46-13" aria-label="13"></a><span class="co"># RGB, NIR and SWIR bands. In HLSS30 (Sentinel-2) these are B02, B03, B04,</span></span>
-<span id="cb46-14"><a href="#cb46-14" aria-label="14"></a><span class="co"># B8A (NIR narrow), B11 (SWIR 1) and B12 (SWIR 2). B05-B07 are red-edge bands</span></span>
-<span id="cb46-15"><a href="#cb46-15" aria-label="15"></a><span class="co"># in HLSS30; they are NIR and SWIR only in HLSL30 (Landsat).</span></span>
-<span id="cb46-16"><a href="#cb46-16" aria-label="16"></a>stack <span class="op">=</span> stackstac.stack(</span>
-<span id="cb46-17"><a href="#cb46-17" aria-label="17"></a>    items,</span>
-<span id="cb46-18"><a href="#cb46-18" aria-label="18"></a>    bounds<span class="op">=</span>bounds,</span>
-<span id="cb46-19"><a href="#cb46-19" aria-label="19"></a>    snap_bounds<span class="op">=</span><span class="va">False</span>,</span>
-<span id="cb46-20"><a href="#cb46-20" aria-label="20"></a>    epsg<span class="op">=</span>epsg,</span>
-<span id="cb46-21"><a href="#cb46-21" aria-label="21"></a>    resolution<span class="op">=</span>gsd,</span>
-<span id="cb46-22"><a href="#cb46-22" aria-label="22"></a>    dtype<span class="op">=</span><span class="st">"float64"</span>,</span>
-<span id="cb46-23"><a href="#cb46-23" aria-label="23"></a>    rescale<span class="op">=</span><span class="va">False</span>,</span>
-<span id="cb46-24"><a href="#cb46-24" aria-label="24"></a>    fill_value<span class="op">=</span><span class="dv">0</span>,</span>
-<span id="cb46-25"><a href="#cb46-25" aria-label="25"></a>    assets<span class="op">=</span>[<span class="st">"B02"</span>, <span class="st">"B03"</span>, <span class="st">"B04"</span>, <span class="st">"B8A"</span>, <span class="st">"B11"</span>, <span class="st">"B12"</span>],</span>
-<span id="cb46-26"><a href="#cb46-26" aria-label="26"></a>    resampling<span class="op">=</span>Resampling.nearest,</span>
-<span id="cb46-27"><a href="#cb46-27" aria-label="27"></a>)</span>
-<span id="cb46-28"><a href="#cb46-28" aria-label="28"></a></span>
-<span id="cb46-29"><a href="#cb46-29" aria-label="29"></a><span class="bu">print</span>(<span class="ss">f"Working with stack of size </span><span class="sc">{</span>stack<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb46-30"><a href="#cb46-30" aria-label="30"></a></span>
-<span id="cb46-31"><a href="#cb46-31" aria-label="31"></a>stack <span class="op">=</span> stack.compute(num_workers<span class="op">=</span><span class="dv">4</span>)</span>
-<span id="cb46-32"><a href="#cb46-32" aria-label="32"></a></span>
-<span id="cb46-33"><a href="#cb46-33" aria-label="33"></a>stack</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
+<p>Clay v1.5 was pre-trained on 256 × 256 pixel chips with a patch size of 8, so we can reuse the same 256 × 256 stack we built for Prithvi. The Prithvi steps normalized a copy (<code>stack_norm</code>), so <code>stack</code> still holds the original reflectance values that Clay’s own normalization expects.</p>
 <section id="load-the-model-1" class="level3">
 <h3 class="anchored" data-anchor-id="load-the-model-1">Load the Model</h3>
 <p>We now have the data to analyse, let’s load the model. But first, we need to rename the bands to match what’s expected in the config file.</p>
 <div id="53282e8b-ed69-481c-a1a4-7e7223e1bffa" class="cell">
 <details open="" class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-label="1"></a>stack.band.values</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-label="1"></a>stack.band.values</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="34ad2c15-0dc9-4357-b955-e045c43a01e7" class="cell">
 <details open="" class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a href="#cb48-1" aria-label="1"></a><span class="cf">if</span> <span class="st">"band"</span> <span class="kw">in</span> stack.coords:</span>
-<span id="cb48-2"><a href="#cb48-2" aria-label="2"></a>    stack <span class="op">=</span> stack.assign_coords(band<span class="op">=</span>[<span class="st">"red"</span> <span class="cf">if</span> b <span class="op">==</span> <span class="st">"B04"</span> <span class="cf">else</span> b <span class="cf">for</span> b <span class="kw">in</span> stack.band.values])</span>
-<span id="cb48-3"><a href="#cb48-3" aria-label="3"></a>    stack <span class="op">=</span> stack.assign_coords(band<span class="op">=</span>[<span class="st">"green"</span> <span class="cf">if</span> b <span class="op">==</span> <span class="st">"B03"</span> <span class="cf">else</span> b <span class="cf">for</span> b <span class="kw">in</span> stack.band.values])</span>
-<span id="cb48-4"><a href="#cb48-4" aria-label="4"></a>    stack <span class="op">=</span> stack.assign_coords(band<span class="op">=</span>[<span class="st">"blue"</span> <span class="cf">if</span> b <span class="op">==</span> <span class="st">"B02"</span> <span class="cf">else</span> b <span class="cf">for</span> b <span class="kw">in</span> stack.band.values])</span>
-<span id="cb48-5"><a href="#cb48-5" aria-label="5"></a>    stack <span class="op">=</span> stack.assign_coords(band<span class="op">=</span>[<span class="st">"nir08"</span> <span class="cf">if</span> b <span class="op">==</span> <span class="st">"B8A"</span> <span class="cf">else</span> b <span class="cf">for</span> b <span class="kw">in</span> stack.band.values])</span>
-<span id="cb48-6"><a href="#cb48-6" aria-label="6"></a>    stack <span class="op">=</span> stack.assign_coords(band<span class="op">=</span>[<span class="st">"swir16"</span> <span class="cf">if</span> b <span class="op">==</span> <span class="st">"B11"</span> <span class="cf">else</span> b <span class="cf">for</span> b <span class="kw">in</span> stack.band.values])</span>
-<span id="cb48-7"><a href="#cb48-7" aria-label="7"></a>    stack <span class="op">=</span> stack.assign_coords(band<span class="op">=</span>[<span class="st">"swir22"</span> <span class="cf">if</span> b <span class="op">==</span> <span class="st">"B12"</span> <span class="cf">else</span> b <span class="cf">for</span> b <span class="kw">in</span> stack.band.values])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-label="1"></a><span class="cf">if</span> <span class="st">"band"</span> <span class="kw">in</span> stack.coords:</span>
+<span id="cb47-2"><a href="#cb47-2" aria-label="2"></a>    stack <span class="op">=</span> stack.assign_coords(band<span class="op">=</span>[<span class="st">"red"</span> <span class="cf">if</span> b <span class="op">==</span> <span class="st">"B04"</span> <span class="cf">else</span> b <span class="cf">for</span> b <span class="kw">in</span> stack.band.values])</span>
+<span id="cb47-3"><a href="#cb47-3" aria-label="3"></a>    stack <span class="op">=</span> stack.assign_coords(band<span class="op">=</span>[<span class="st">"green"</span> <span class="cf">if</span> b <span class="op">==</span> <span class="st">"B03"</span> <span class="cf">else</span> b <span class="cf">for</span> b <span class="kw">in</span> stack.band.values])</span>
+<span id="cb47-4"><a href="#cb47-4" aria-label="4"></a>    stack <span class="op">=</span> stack.assign_coords(band<span class="op">=</span>[<span class="st">"blue"</span> <span class="cf">if</span> b <span class="op">==</span> <span class="st">"B02"</span> <span class="cf">else</span> b <span class="cf">for</span> b <span class="kw">in</span> stack.band.values])</span>
+<span id="cb47-5"><a href="#cb47-5" aria-label="5"></a>    stack <span class="op">=</span> stack.assign_coords(band<span class="op">=</span>[<span class="st">"nir08"</span> <span class="cf">if</span> b <span class="op">==</span> <span class="st">"B8A"</span> <span class="cf">else</span> b <span class="cf">for</span> b <span class="kw">in</span> stack.band.values])</span>
+<span id="cb47-6"><a href="#cb47-6" aria-label="6"></a>    stack <span class="op">=</span> stack.assign_coords(band<span class="op">=</span>[<span class="st">"swir16"</span> <span class="cf">if</span> b <span class="op">==</span> <span class="st">"B11"</span> <span class="cf">else</span> b <span class="cf">for</span> b <span class="kw">in</span> stack.band.values])</span>
+<span id="cb47-7"><a href="#cb47-7" aria-label="7"></a>    stack <span class="op">=</span> stack.assign_coords(band<span class="op">=</span>[<span class="st">"swir22"</span> <span class="cf">if</span> b <span class="op">==</span> <span class="st">"B12"</span> <span class="cf">else</span> b <span class="cf">for</span> b <span class="kw">in</span> stack.band.values])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Again, here you have the option to load the model the following way or with the HuggingFace library.</p>
 <div id="3d84a534-68cf-454f-972d-9cedbc8ba9bc" class="cell">
 <details open="" class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a href="#cb49-1" aria-label="1"></a>device <span class="op">=</span> torch.device(<span class="st">"cuda"</span>) <span class="cf">if</span> torch.cuda.is_available() <span class="cf">else</span> torch.device(<span class="st">"cpu"</span>)</span>
-<span id="cb49-2"><a href="#cb49-2" aria-label="2"></a>ckpt <span class="op">=</span> <span class="st">"https://huggingface.co/made-with-clay/Clay/resolve/main/v1.5/clay-v1.5.ckpt"</span></span>
-<span id="cb49-3"><a href="#cb49-3" aria-label="3"></a>torch.set_default_device(device)</span>
-<span id="cb49-4"><a href="#cb49-4" aria-label="4"></a></span>
-<span id="cb49-5"><a href="#cb49-5" aria-label="5"></a>model <span class="op">=</span> ClayMAEModule.load_from_checkpoint(</span>
-<span id="cb49-6"><a href="#cb49-6" aria-label="6"></a>    ckpt,</span>
-<span id="cb49-7"><a href="#cb49-7" aria-label="7"></a>    model_size<span class="op">=</span><span class="st">"large"</span>,</span>
-<span id="cb49-8"><a href="#cb49-8" aria-label="8"></a>    metadata_path<span class="op">=</span><span class="st">"./configs/metadata.yaml"</span>,</span>
-<span id="cb49-9"><a href="#cb49-9" aria-label="9"></a>    mask_ratio<span class="op">=</span><span class="fl">0.0</span>,</span>
-<span id="cb49-10"><a href="#cb49-10" aria-label="10"></a>    shuffle<span class="op">=</span><span class="va">False</span>,</span>
-<span id="cb49-11"><a href="#cb49-11" aria-label="11"></a>)</span>
-<span id="cb49-12"><a href="#cb49-12" aria-label="12"></a>model.<span class="bu">eval</span>()</span>
-<span id="cb49-13"><a href="#cb49-13" aria-label="13"></a></span>
-<span id="cb49-14"><a href="#cb49-14" aria-label="14"></a>model <span class="op">=</span> model.to(device)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a href="#cb48-1" aria-label="1"></a>device <span class="op">=</span> torch.device(<span class="st">"cuda"</span>) <span class="cf">if</span> torch.cuda.is_available() <span class="cf">else</span> torch.device(<span class="st">"cpu"</span>)</span>
+<span id="cb48-2"><a href="#cb48-2" aria-label="2"></a>ckpt <span class="op">=</span> <span class="st">"https://huggingface.co/made-with-clay/Clay/resolve/main/v1.5/clay-v1.5.ckpt"</span></span>
+<span id="cb48-3"><a href="#cb48-3" aria-label="3"></a>torch.set_default_device(device)</span>
+<span id="cb48-4"><a href="#cb48-4" aria-label="4"></a></span>
+<span id="cb48-5"><a href="#cb48-5" aria-label="5"></a>model <span class="op">=</span> ClayMAEModule.load_from_checkpoint(</span>
+<span id="cb48-6"><a href="#cb48-6" aria-label="6"></a>    ckpt,</span>
+<span id="cb48-7"><a href="#cb48-7" aria-label="7"></a>    model_size<span class="op">=</span><span class="st">"large"</span>,</span>
+<span id="cb48-8"><a href="#cb48-8" aria-label="8"></a>    metadata_path<span class="op">=</span><span class="st">"./configs/metadata.yaml"</span>,</span>
+<span id="cb48-9"><a href="#cb48-9" aria-label="9"></a>    mask_ratio<span class="op">=</span><span class="fl">0.0</span>,</span>
+<span id="cb48-10"><a href="#cb48-10" aria-label="10"></a>    shuffle<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb48-11"><a href="#cb48-11" aria-label="11"></a>)</span>
+<span id="cb48-12"><a href="#cb48-12" aria-label="12"></a>model.<span class="bu">eval</span>()</span>
+<span id="cb48-13"><a href="#cb48-13" aria-label="13"></a></span>
+<span id="cb48-14"><a href="#cb48-14" aria-label="14"></a>model <span class="op">=</span> model.to(device)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -1531,24 +1493,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="ad499433-8608-4694-9918-216934d3a037" class="cell">
 <details open="" class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-label="1"></a><span class="co"># Extract mean, std, and wavelengths from metadata</span></span>
-<span id="cb50-2"><a href="#cb50-2" aria-label="2"></a>platform <span class="op">=</span> <span class="st">"sentinel-2-l2a"</span></span>
-<span id="cb50-3"><a href="#cb50-3" aria-label="3"></a>metadata <span class="op">=</span> Box(yaml.safe_load(<span class="bu">open</span>(<span class="st">"configs/metadata.yaml"</span>)))</span>
-<span id="cb50-4"><a href="#cb50-4" aria-label="4"></a>mean <span class="op">=</span> []</span>
-<span id="cb50-5"><a href="#cb50-5" aria-label="5"></a>std <span class="op">=</span> []</span>
-<span id="cb50-6"><a href="#cb50-6" aria-label="6"></a>waves <span class="op">=</span> []</span>
-<span id="cb50-7"><a href="#cb50-7" aria-label="7"></a><span class="co"># Use the band names to get the correct values in the correct order.</span></span>
-<span id="cb50-8"><a href="#cb50-8" aria-label="8"></a><span class="cf">for</span> band <span class="kw">in</span> stack.band:</span>
-<span id="cb50-9"><a href="#cb50-9" aria-label="9"></a>    mean.append(metadata[platform].bands.mean[<span class="bu">str</span>(band.values)])</span>
-<span id="cb50-10"><a href="#cb50-10" aria-label="10"></a>    std.append(metadata[platform].bands.std[<span class="bu">str</span>(band.values)])</span>
-<span id="cb50-11"><a href="#cb50-11" aria-label="11"></a>    waves.append(metadata[platform].bands.wavelength[<span class="bu">str</span>(band.values)])</span>
-<span id="cb50-12"><a href="#cb50-12" aria-label="12"></a></span>
-<span id="cb50-13"><a href="#cb50-13" aria-label="13"></a><span class="co"># Prepare the normalization transform function using the mean and std values.</span></span>
-<span id="cb50-14"><a href="#cb50-14" aria-label="14"></a>transform <span class="op">=</span> v2.Compose(</span>
-<span id="cb50-15"><a href="#cb50-15" aria-label="15"></a>    [</span>
-<span id="cb50-16"><a href="#cb50-16" aria-label="16"></a>        v2.Normalize(mean<span class="op">=</span>mean, std<span class="op">=</span>std),</span>
-<span id="cb50-17"><a href="#cb50-17" aria-label="17"></a>    ]</span>
-<span id="cb50-18"><a href="#cb50-18" aria-label="18"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a href="#cb49-1" aria-label="1"></a><span class="co"># Extract mean, std, and wavelengths from metadata</span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-label="2"></a>platform <span class="op">=</span> <span class="st">"sentinel-2-l2a"</span></span>
+<span id="cb49-3"><a href="#cb49-3" aria-label="3"></a>metadata <span class="op">=</span> Box(yaml.safe_load(<span class="bu">open</span>(<span class="st">"configs/metadata.yaml"</span>)))</span>
+<span id="cb49-4"><a href="#cb49-4" aria-label="4"></a>mean <span class="op">=</span> []</span>
+<span id="cb49-5"><a href="#cb49-5" aria-label="5"></a>std <span class="op">=</span> []</span>
+<span id="cb49-6"><a href="#cb49-6" aria-label="6"></a>waves <span class="op">=</span> []</span>
+<span id="cb49-7"><a href="#cb49-7" aria-label="7"></a><span class="co"># Use the band names to get the correct values in the correct order.</span></span>
+<span id="cb49-8"><a href="#cb49-8" aria-label="8"></a><span class="cf">for</span> band <span class="kw">in</span> stack.band:</span>
+<span id="cb49-9"><a href="#cb49-9" aria-label="9"></a>    mean.append(metadata[platform].bands.mean[<span class="bu">str</span>(band.values)])</span>
+<span id="cb49-10"><a href="#cb49-10" aria-label="10"></a>    std.append(metadata[platform].bands.std[<span class="bu">str</span>(band.values)])</span>
+<span id="cb49-11"><a href="#cb49-11" aria-label="11"></a>    waves.append(metadata[platform].bands.wavelength[<span class="bu">str</span>(band.values)])</span>
+<span id="cb49-12"><a href="#cb49-12" aria-label="12"></a></span>
+<span id="cb49-13"><a href="#cb49-13" aria-label="13"></a><span class="co"># Prepare the normalization transform function using the mean and std values.</span></span>
+<span id="cb49-14"><a href="#cb49-14" aria-label="14"></a>transform <span class="op">=</span> v2.Compose(</span>
+<span id="cb49-15"><a href="#cb49-15" aria-label="15"></a>    [</span>
+<span id="cb49-16"><a href="#cb49-16" aria-label="16"></a>        v2.Normalize(mean<span class="op">=</span>mean, std<span class="op">=</span>std),</span>
+<span id="cb49-17"><a href="#cb49-17" aria-label="17"></a>    ]</span>
+<span id="cb49-18"><a href="#cb49-18" aria-label="18"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -1558,35 +1520,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="ebadecd9-dbab-45b0-83d5-90a53a3ab1d4" class="cell">
 <details open="" class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-label="1"></a><span class="co"># Prep datetimes embedding using a normalization function from the model code.</span></span>
-<span id="cb51-2"><a href="#cb51-2" aria-label="2"></a><span class="kw">def</span> normalize_timestamp(date):</span>
-<span id="cb51-3"><a href="#cb51-3" aria-label="3"></a>    week <span class="op">=</span> date.isocalendar().week <span class="op">*</span> <span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">/</span> <span class="dv">52</span></span>
-<span id="cb51-4"><a href="#cb51-4" aria-label="4"></a>    hour <span class="op">=</span> date.hour <span class="op">*</span> <span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">/</span> <span class="dv">24</span></span>
-<span id="cb51-5"><a href="#cb51-5" aria-label="5"></a></span>
-<span id="cb51-6"><a href="#cb51-6" aria-label="6"></a>    <span class="cf">return</span> (math.sin(week), math.cos(week)), (math.sin(hour), math.cos(hour))</span>
-<span id="cb51-7"><a href="#cb51-7" aria-label="7"></a></span>
-<span id="cb51-8"><a href="#cb51-8" aria-label="8"></a></span>
-<span id="cb51-9"><a href="#cb51-9" aria-label="9"></a>datetimes <span class="op">=</span> stack.time.values.astype(<span class="st">"datetime64[s]"</span>).tolist()</span>
-<span id="cb51-10"><a href="#cb51-10" aria-label="10"></a>times <span class="op">=</span> [normalize_timestamp(dat) <span class="cf">for</span> dat <span class="kw">in</span> datetimes]</span>
-<span id="cb51-11"><a href="#cb51-11" aria-label="11"></a>week_norm <span class="op">=</span> [dat[<span class="dv">0</span>] <span class="cf">for</span> dat <span class="kw">in</span> times]</span>
-<span id="cb51-12"><a href="#cb51-12" aria-label="12"></a>hour_norm <span class="op">=</span> [dat[<span class="dv">1</span>] <span class="cf">for</span> dat <span class="kw">in</span> times]</span>
-<span id="cb51-13"><a href="#cb51-13" aria-label="13"></a></span>
-<span id="cb51-14"><a href="#cb51-14" aria-label="14"></a></span>
-<span id="cb51-15"><a href="#cb51-15" aria-label="15"></a><span class="co"># Prep lat/lon embedding using a normalization function from the model code.</span></span>
-<span id="cb51-16"><a href="#cb51-16" aria-label="16"></a><span class="kw">def</span> normalize_latlon(lat, lon):</span>
-<span id="cb51-17"><a href="#cb51-17" aria-label="17"></a>    lat <span class="op">=</span> lat <span class="op">*</span> np.pi <span class="op">/</span> <span class="dv">180</span></span>
-<span id="cb51-18"><a href="#cb51-18" aria-label="18"></a>    lon <span class="op">=</span> lon <span class="op">*</span> np.pi <span class="op">/</span> <span class="dv">180</span></span>
-<span id="cb51-19"><a href="#cb51-19" aria-label="19"></a></span>
-<span id="cb51-20"><a href="#cb51-20" aria-label="20"></a>    <span class="cf">return</span> (math.sin(lat), math.cos(lat)), (math.sin(lon), math.cos(lon))</span>
-<span id="cb51-21"><a href="#cb51-21" aria-label="21"></a></span>
-<span id="cb51-22"><a href="#cb51-22" aria-label="22"></a></span>
-<span id="cb51-23"><a href="#cb51-23" aria-label="23"></a>latlons <span class="op">=</span> [normalize_latlon(lat, lon)] <span class="op">*</span> <span class="bu">len</span>(times)</span>
-<span id="cb51-24"><a href="#cb51-24" aria-label="24"></a>lat_norm <span class="op">=</span> [dat[<span class="dv">0</span>] <span class="cf">for</span> dat <span class="kw">in</span> latlons]</span>
-<span id="cb51-25"><a href="#cb51-25" aria-label="25"></a>lon_norm <span class="op">=</span> [dat[<span class="dv">1</span>] <span class="cf">for</span> dat <span class="kw">in</span> latlons]</span>
-<span id="cb51-26"><a href="#cb51-26" aria-label="26"></a></span>
-<span id="cb51-27"><a href="#cb51-27" aria-label="27"></a><span class="co"># Normalize pixels</span></span>
-<span id="cb51-28"><a href="#cb51-28" aria-label="28"></a>pixels <span class="op">=</span> torch.from_numpy(stack.data.astype(np.float32))</span>
-<span id="cb51-29"><a href="#cb51-29" aria-label="29"></a>pixels <span class="op">=</span> transform(pixels)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-label="1"></a><span class="co"># Prep datetimes embedding using a normalization function from the model code.</span></span>
+<span id="cb50-2"><a href="#cb50-2" aria-label="2"></a><span class="kw">def</span> normalize_timestamp(date):</span>
+<span id="cb50-3"><a href="#cb50-3" aria-label="3"></a>    week <span class="op">=</span> date.isocalendar().week <span class="op">*</span> <span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">/</span> <span class="dv">52</span></span>
+<span id="cb50-4"><a href="#cb50-4" aria-label="4"></a>    hour <span class="op">=</span> date.hour <span class="op">*</span> <span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">/</span> <span class="dv">24</span></span>
+<span id="cb50-5"><a href="#cb50-5" aria-label="5"></a></span>
+<span id="cb50-6"><a href="#cb50-6" aria-label="6"></a>    <span class="cf">return</span> (math.sin(week), math.cos(week)), (math.sin(hour), math.cos(hour))</span>
+<span id="cb50-7"><a href="#cb50-7" aria-label="7"></a></span>
+<span id="cb50-8"><a href="#cb50-8" aria-label="8"></a></span>
+<span id="cb50-9"><a href="#cb50-9" aria-label="9"></a>datetimes <span class="op">=</span> stack.time.values.astype(<span class="st">"datetime64[s]"</span>).tolist()</span>
+<span id="cb50-10"><a href="#cb50-10" aria-label="10"></a>times <span class="op">=</span> [normalize_timestamp(dat) <span class="cf">for</span> dat <span class="kw">in</span> datetimes]</span>
+<span id="cb50-11"><a href="#cb50-11" aria-label="11"></a>week_norm <span class="op">=</span> [dat[<span class="dv">0</span>] <span class="cf">for</span> dat <span class="kw">in</span> times]</span>
+<span id="cb50-12"><a href="#cb50-12" aria-label="12"></a>hour_norm <span class="op">=</span> [dat[<span class="dv">1</span>] <span class="cf">for</span> dat <span class="kw">in</span> times]</span>
+<span id="cb50-13"><a href="#cb50-13" aria-label="13"></a></span>
+<span id="cb50-14"><a href="#cb50-14" aria-label="14"></a></span>
+<span id="cb50-15"><a href="#cb50-15" aria-label="15"></a><span class="co"># Prep lat/lon embedding using a normalization function from the model code.</span></span>
+<span id="cb50-16"><a href="#cb50-16" aria-label="16"></a><span class="kw">def</span> normalize_latlon(lat, lon):</span>
+<span id="cb50-17"><a href="#cb50-17" aria-label="17"></a>    lat <span class="op">=</span> lat <span class="op">*</span> np.pi <span class="op">/</span> <span class="dv">180</span></span>
+<span id="cb50-18"><a href="#cb50-18" aria-label="18"></a>    lon <span class="op">=</span> lon <span class="op">*</span> np.pi <span class="op">/</span> <span class="dv">180</span></span>
+<span id="cb50-19"><a href="#cb50-19" aria-label="19"></a></span>
+<span id="cb50-20"><a href="#cb50-20" aria-label="20"></a>    <span class="cf">return</span> (math.sin(lat), math.cos(lat)), (math.sin(lon), math.cos(lon))</span>
+<span id="cb50-21"><a href="#cb50-21" aria-label="21"></a></span>
+<span id="cb50-22"><a href="#cb50-22" aria-label="22"></a></span>
+<span id="cb50-23"><a href="#cb50-23" aria-label="23"></a>latlons <span class="op">=</span> [normalize_latlon(lat, lon)] <span class="op">*</span> <span class="bu">len</span>(times)</span>
+<span id="cb50-24"><a href="#cb50-24" aria-label="24"></a>lat_norm <span class="op">=</span> [dat[<span class="dv">0</span>] <span class="cf">for</span> dat <span class="kw">in</span> latlons]</span>
+<span id="cb50-25"><a href="#cb50-25" aria-label="25"></a>lon_norm <span class="op">=</span> [dat[<span class="dv">1</span>] <span class="cf">for</span> dat <span class="kw">in</span> latlons]</span>
+<span id="cb50-26"><a href="#cb50-26" aria-label="26"></a></span>
+<span id="cb50-27"><a href="#cb50-27" aria-label="27"></a><span class="co"># Normalize pixels</span></span>
+<span id="cb50-28"><a href="#cb50-28" aria-label="28"></a>pixels <span class="op">=</span> torch.from_numpy(stack.data.astype(np.float32))</span>
+<span id="cb50-29"><a href="#cb50-29" aria-label="29"></a>pixels <span class="op">=</span> transform(pixels)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -1596,21 +1558,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="d3248ed7-840d-4aac-baaa-ca03e8556de0" class="cell">
 <details open="" class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-label="1"></a><span class="co"># Prepare additional information</span></span>
-<span id="cb52-2"><a href="#cb52-2" aria-label="2"></a>datacube <span class="op">=</span> {</span>
-<span id="cb52-3"><a href="#cb52-3" aria-label="3"></a>    <span class="st">"platform"</span>: platform,</span>
-<span id="cb52-4"><a href="#cb52-4" aria-label="4"></a>    <span class="st">"time"</span>: torch.tensor(</span>
-<span id="cb52-5"><a href="#cb52-5" aria-label="5"></a>        np.hstack((week_norm, hour_norm)),</span>
-<span id="cb52-6"><a href="#cb52-6" aria-label="6"></a>        dtype<span class="op">=</span>torch.float32,</span>
-<span id="cb52-7"><a href="#cb52-7" aria-label="7"></a>        device<span class="op">=</span>device,</span>
-<span id="cb52-8"><a href="#cb52-8" aria-label="8"></a>    ),</span>
-<span id="cb52-9"><a href="#cb52-9" aria-label="9"></a>    <span class="st">"latlon"</span>: torch.tensor(</span>
-<span id="cb52-10"><a href="#cb52-10" aria-label="10"></a>        np.hstack((lat_norm, lon_norm)), dtype<span class="op">=</span>torch.float32, device<span class="op">=</span>device</span>
-<span id="cb52-11"><a href="#cb52-11" aria-label="11"></a>    ),</span>
-<span id="cb52-12"><a href="#cb52-12" aria-label="12"></a>    <span class="st">"pixels"</span>: pixels.to(device),</span>
-<span id="cb52-13"><a href="#cb52-13" aria-label="13"></a>    <span class="st">"gsd"</span>: torch.tensor(stack.rio.resolution()[<span class="dv">0</span>], device<span class="op">=</span>device),</span>
-<span id="cb52-14"><a href="#cb52-14" aria-label="14"></a>    <span class="st">"waves"</span>: torch.tensor(waves, device<span class="op">=</span>device),</span>
-<span id="cb52-15"><a href="#cb52-15" aria-label="15"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-label="1"></a><span class="co"># Prepare additional information</span></span>
+<span id="cb51-2"><a href="#cb51-2" aria-label="2"></a>datacube <span class="op">=</span> {</span>
+<span id="cb51-3"><a href="#cb51-3" aria-label="3"></a>    <span class="st">"platform"</span>: platform,</span>
+<span id="cb51-4"><a href="#cb51-4" aria-label="4"></a>    <span class="st">"time"</span>: torch.tensor(</span>
+<span id="cb51-5"><a href="#cb51-5" aria-label="5"></a>        np.hstack((week_norm, hour_norm)),</span>
+<span id="cb51-6"><a href="#cb51-6" aria-label="6"></a>        dtype<span class="op">=</span>torch.float32,</span>
+<span id="cb51-7"><a href="#cb51-7" aria-label="7"></a>        device<span class="op">=</span>device,</span>
+<span id="cb51-8"><a href="#cb51-8" aria-label="8"></a>    ),</span>
+<span id="cb51-9"><a href="#cb51-9" aria-label="9"></a>    <span class="st">"latlon"</span>: torch.tensor(</span>
+<span id="cb51-10"><a href="#cb51-10" aria-label="10"></a>        np.hstack((lat_norm, lon_norm)), dtype<span class="op">=</span>torch.float32, device<span class="op">=</span>device</span>
+<span id="cb51-11"><a href="#cb51-11" aria-label="11"></a>    ),</span>
+<span id="cb51-12"><a href="#cb51-12" aria-label="12"></a>    <span class="st">"pixels"</span>: pixels.to(device),</span>
+<span id="cb51-13"><a href="#cb51-13" aria-label="13"></a>    <span class="st">"gsd"</span>: torch.tensor(stack.rio.resolution()[<span class="dv">0</span>], device<span class="op">=</span>device),</span>
+<span id="cb51-14"><a href="#cb51-14" aria-label="14"></a>    <span class="st">"waves"</span>: torch.tensor(waves, device<span class="op">=</span>device),</span>
+<span id="cb51-15"><a href="#cb51-15" aria-label="15"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -1620,23 +1582,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="b60e4ca6-409a-4188-8414-24b559152b11" class="cell">
 <details open="" class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb53-1"><a href="#cb53-1" aria-label="1"></a><span class="im">import</span> time</span>
-<span id="cb53-2"><a href="#cb53-2" aria-label="2"></a>start_time <span class="op">=</span> time.time()</span>
-<span id="cb53-3"><a href="#cb53-3" aria-label="3"></a></span>
-<span id="cb53-4"><a href="#cb53-4" aria-label="4"></a><span class="cf">with</span> torch.no_grad():</span>
-<span id="cb53-5"><a href="#cb53-5" aria-label="5"></a>    unmsk_patch, unmsk_idx, msk_idx, msk_matrix <span class="op">=</span> model.model.encoder(datacube)</span>
-<span id="cb53-6"><a href="#cb53-6" aria-label="6"></a></span>
-<span id="cb53-7"><a href="#cb53-7" aria-label="7"></a><span class="co"># The first embedding is the class token, which is the</span></span>
-<span id="cb53-8"><a href="#cb53-8" aria-label="8"></a><span class="co"># overall single embedding. We extract that for PCA below.</span></span>
-<span id="cb53-9"><a href="#cb53-9" aria-label="9"></a>embeddings <span class="op">=</span> unmsk_patch[:, <span class="dv">0</span>, :].cpu().numpy()</span>
-<span id="cb53-10"><a href="#cb53-10" aria-label="10"></a></span>
-<span id="cb53-11"><a href="#cb53-11" aria-label="11"></a><span class="bu">print</span>(<span class="ss">f"Generated </span><span class="sc">{</span><span class="bu">len</span>(embeddings)<span class="sc">}</span><span class="ss"> embeddings in </span><span class="sc">{</span>time<span class="sc">.</span>time() <span class="op">-</span> start_time<span class="sc">:.1f}</span><span class="ss"> seconds"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-label="1"></a><span class="im">import</span> time</span>
+<span id="cb52-2"><a href="#cb52-2" aria-label="2"></a>start_time <span class="op">=</span> time.time()</span>
+<span id="cb52-3"><a href="#cb52-3" aria-label="3"></a></span>
+<span id="cb52-4"><a href="#cb52-4" aria-label="4"></a><span class="cf">with</span> torch.no_grad():</span>
+<span id="cb52-5"><a href="#cb52-5" aria-label="5"></a>    unmsk_patch, unmsk_idx, msk_idx, msk_matrix <span class="op">=</span> model.model.encoder(datacube)</span>
+<span id="cb52-6"><a href="#cb52-6" aria-label="6"></a></span>
+<span id="cb52-7"><a href="#cb52-7" aria-label="7"></a><span class="co"># The first embedding is the class token, which is the</span></span>
+<span id="cb52-8"><a href="#cb52-8" aria-label="8"></a><span class="co"># overall single embedding. We extract that for PCA below.</span></span>
+<span id="cb52-9"><a href="#cb52-9" aria-label="9"></a>embeddings <span class="op">=</span> unmsk_patch[:, <span class="dv">0</span>, :].cpu().numpy()</span>
+<span id="cb52-10"><a href="#cb52-10" aria-label="10"></a></span>
+<span id="cb52-11"><a href="#cb52-11" aria-label="11"></a><span class="bu">print</span>(<span class="ss">f"Generated </span><span class="sc">{</span><span class="bu">len</span>(embeddings)<span class="sc">}</span><span class="ss"> embeddings in </span><span class="sc">{</span>time<span class="sc">.</span>time() <span class="op">-</span> start_time<span class="sc">:.1f}</span><span class="ss"> seconds"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="b4cc56f3-b5d5-4cff-a0f1-8657a1e950e5" class="cell">
 <details open="" class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb54-1"><a href="#cb54-1" aria-label="1"></a><span class="bu">len</span>(embeddings)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb53-1"><a href="#cb53-1" aria-label="1"></a><span class="bu">len</span>(embeddings)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -1646,44 +1608,44 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="dd6082c7-c851-4804-8fd4-fc0053167e77" class="cell">
 <details open="" class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb55-1"><a href="#cb55-1" aria-label="1"></a><span class="co"># Run PCA</span></span>
-<span id="cb55-2"><a href="#cb55-2" aria-label="2"></a>pca <span class="op">=</span> decomposition.PCA(n_components<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb55-3"><a href="#cb55-3" aria-label="3"></a>pca_result <span class="op">=</span> pca.fit_transform(embeddings)</span>
-<span id="cb55-4"><a href="#cb55-4" aria-label="4"></a></span>
-<span id="cb55-5"><a href="#cb55-5" aria-label="5"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">5</span>))</span>
-<span id="cb55-6"><a href="#cb55-6" aria-label="6"></a>plt.xticks(rotation<span class="op">=-</span><span class="dv">45</span>)</span>
-<span id="cb55-7"><a href="#cb55-7" aria-label="7"></a></span>
-<span id="cb55-8"><a href="#cb55-8" aria-label="8"></a><span class="co"># Plot points by flood phase</span></span>
-<span id="cb55-9"><a href="#cb55-9" aria-label="9"></a>plt.scatter(stack.time[PRE_FLOOD_IDX], pca_result[PRE_FLOOD_IDX], color<span class="op">=</span><span class="st">"blue"</span>, label<span class="op">=</span><span class="st">"Pre-flood"</span>, s<span class="op">=</span><span class="dv">80</span>)</span>
-<span id="cb55-10"><a href="#cb55-10" aria-label="10"></a>plt.scatter(stack.time[FLOOD_IDX], pca_result[FLOOD_IDX], color<span class="op">=</span><span class="st">"red"</span>, label<span class="op">=</span><span class="st">"During flood"</span>, s<span class="op">=</span><span class="dv">80</span>)</span>
-<span id="cb55-11"><a href="#cb55-11" aria-label="11"></a>plt.scatter(stack.time[CLOUDY_IDX], pca_result[CLOUDY_IDX], color<span class="op">=</span><span class="st">"green"</span>, label<span class="op">=</span><span class="st">"Cloudy"</span>, s<span class="op">=</span><span class="dv">80</span>)</span>
-<span id="cb55-12"><a href="#cb55-12" aria-label="12"></a>plt.scatter(stack.time[POST_FLOOD_IDX], pca_result[POST_FLOOD_IDX], color<span class="op">=</span><span class="st">"orange"</span>, label<span class="op">=</span><span class="st">"Post-flood"</span>, s<span class="op">=</span><span class="dv">80</span>)</span>
-<span id="cb55-13"><a href="#cb55-13" aria-label="13"></a></span>
-<span id="cb55-14"><a href="#cb55-14" aria-label="14"></a>plt.xlabel(<span class="st">"Date"</span>)</span>
-<span id="cb55-15"><a href="#cb55-15" aria-label="15"></a>plt.ylabel(<span class="st">"PCA Component 1"</span>)</span>
-<span id="cb55-16"><a href="#cb55-16" aria-label="16"></a>plt.title(<span class="st">"PCA Projection of Clay Embeddings Over Time"</span>)</span>
-<span id="cb55-17"><a href="#cb55-17" aria-label="17"></a>plt.legend()</span>
-<span id="cb55-18"><a href="#cb55-18" aria-label="18"></a>plt.tight_layout()</span>
-<span id="cb55-19"><a href="#cb55-19" aria-label="19"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb54-1"><a href="#cb54-1" aria-label="1"></a><span class="co"># Run PCA</span></span>
+<span id="cb54-2"><a href="#cb54-2" aria-label="2"></a>pca <span class="op">=</span> decomposition.PCA(n_components<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb54-3"><a href="#cb54-3" aria-label="3"></a>pca_result <span class="op">=</span> pca.fit_transform(embeddings)</span>
+<span id="cb54-4"><a href="#cb54-4" aria-label="4"></a></span>
+<span id="cb54-5"><a href="#cb54-5" aria-label="5"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">5</span>))</span>
+<span id="cb54-6"><a href="#cb54-6" aria-label="6"></a>plt.xticks(rotation<span class="op">=-</span><span class="dv">45</span>)</span>
+<span id="cb54-7"><a href="#cb54-7" aria-label="7"></a></span>
+<span id="cb54-8"><a href="#cb54-8" aria-label="8"></a><span class="co"># Plot points by flood phase</span></span>
+<span id="cb54-9"><a href="#cb54-9" aria-label="9"></a>plt.scatter(stack.time[PRE_FLOOD_IDX], pca_result[PRE_FLOOD_IDX], color<span class="op">=</span><span class="st">"blue"</span>, label<span class="op">=</span><span class="st">"Pre-flood"</span>, s<span class="op">=</span><span class="dv">80</span>)</span>
+<span id="cb54-10"><a href="#cb54-10" aria-label="10"></a>plt.scatter(stack.time[FLOOD_IDX], pca_result[FLOOD_IDX], color<span class="op">=</span><span class="st">"red"</span>, label<span class="op">=</span><span class="st">"During flood"</span>, s<span class="op">=</span><span class="dv">80</span>)</span>
+<span id="cb54-11"><a href="#cb54-11" aria-label="11"></a>plt.scatter(stack.time[CLOUDY_IDX], pca_result[CLOUDY_IDX], color<span class="op">=</span><span class="st">"green"</span>, label<span class="op">=</span><span class="st">"Cloudy"</span>, s<span class="op">=</span><span class="dv">80</span>)</span>
+<span id="cb54-12"><a href="#cb54-12" aria-label="12"></a>plt.scatter(stack.time[POST_FLOOD_IDX], pca_result[POST_FLOOD_IDX], color<span class="op">=</span><span class="st">"orange"</span>, label<span class="op">=</span><span class="st">"Post-flood"</span>, s<span class="op">=</span><span class="dv">80</span>)</span>
+<span id="cb54-13"><a href="#cb54-13" aria-label="13"></a></span>
+<span id="cb54-14"><a href="#cb54-14" aria-label="14"></a>plt.xlabel(<span class="st">"Date"</span>)</span>
+<span id="cb54-15"><a href="#cb54-15" aria-label="15"></a>plt.ylabel(<span class="st">"PCA Component 1"</span>)</span>
+<span id="cb54-16"><a href="#cb54-16" aria-label="16"></a>plt.title(<span class="st">"PCA Projection of Clay Embeddings Over Time"</span>)</span>
+<span id="cb54-17"><a href="#cb54-17" aria-label="17"></a>plt.legend()</span>
+<span id="cb54-18"><a href="#cb54-18" aria-label="18"></a>plt.tight_layout()</span>
+<span id="cb54-19"><a href="#cb54-19" aria-label="19"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="M3OsSKP-q9iJ" class="cell">
 <details open="" class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-label="1"></a>tsne <span class="op">=</span> TSNE(n_components<span class="op">=</span><span class="dv">2</span>, random_state<span class="op">=</span><span class="dv">42</span>, perplexity<span class="op">=</span><span class="bu">min</span>(<span class="dv">5</span>, <span class="bu">len</span>(embeddings)<span class="op">-</span><span class="dv">1</span>))</span>
-<span id="cb56-2"><a href="#cb56-2" aria-label="2"></a>tsne_result <span class="op">=</span> tsne.fit_transform(embeddings)</span>
-<span id="cb56-3"><a href="#cb56-3" aria-label="3"></a></span>
-<span id="cb56-4"><a href="#cb56-4" aria-label="4"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">6</span>))</span>
-<span id="cb56-5"><a href="#cb56-5" aria-label="5"></a>plt.scatter(tsne_result[PRE_FLOOD_IDX, <span class="dv">0</span>], tsne_result[PRE_FLOOD_IDX, <span class="dv">1</span>], color<span class="op">=</span><span class="st">'blue'</span>, label<span class="op">=</span><span class="st">'Pre-flood'</span>, s<span class="op">=</span><span class="dv">100</span>)</span>
-<span id="cb56-6"><a href="#cb56-6" aria-label="6"></a>plt.scatter(tsne_result[FLOOD_IDX, <span class="dv">0</span>], tsne_result[FLOOD_IDX, <span class="dv">1</span>], color<span class="op">=</span><span class="st">'red'</span>, label<span class="op">=</span><span class="st">'During flood'</span>, s<span class="op">=</span><span class="dv">100</span>)</span>
-<span id="cb56-7"><a href="#cb56-7" aria-label="7"></a>plt.scatter(tsne_result[CLOUDY_IDX, <span class="dv">0</span>], tsne_result[CLOUDY_IDX, <span class="dv">1</span>], color<span class="op">=</span><span class="st">'green'</span>, label<span class="op">=</span><span class="st">'Cloudy'</span>, s<span class="op">=</span><span class="dv">100</span>)</span>
-<span id="cb56-8"><a href="#cb56-8" aria-label="8"></a>plt.scatter(tsne_result[POST_FLOOD_IDX, <span class="dv">0</span>], tsne_result[POST_FLOOD_IDX, <span class="dv">1</span>], color<span class="op">=</span><span class="st">'orange'</span>, label<span class="op">=</span><span class="st">'Post-flood'</span>, s<span class="op">=</span><span class="dv">100</span>)</span>
-<span id="cb56-9"><a href="#cb56-9" aria-label="9"></a>plt.xlabel(<span class="st">'t-SNE Dimension 1'</span>)</span>
-<span id="cb56-10"><a href="#cb56-10" aria-label="10"></a>plt.ylabel(<span class="st">'t-SNE Dimension 2'</span>)</span>
-<span id="cb56-11"><a href="#cb56-11" aria-label="11"></a>plt.title(<span class="st">'t-SNE Projection of Clay Embeddings'</span>)</span>
-<span id="cb56-12"><a href="#cb56-12" aria-label="12"></a>plt.legend()</span>
-<span id="cb56-13"><a href="#cb56-13" aria-label="13"></a>plt.tight_layout()</span>
-<span id="cb56-14"><a href="#cb56-14" aria-label="14"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb55-1"><a href="#cb55-1" aria-label="1"></a>tsne <span class="op">=</span> TSNE(n_components<span class="op">=</span><span class="dv">2</span>, random_state<span class="op">=</span><span class="dv">42</span>, perplexity<span class="op">=</span><span class="bu">min</span>(<span class="dv">5</span>, <span class="bu">len</span>(embeddings)<span class="op">-</span><span class="dv">1</span>))</span>
+<span id="cb55-2"><a href="#cb55-2" aria-label="2"></a>tsne_result <span class="op">=</span> tsne.fit_transform(embeddings)</span>
+<span id="cb55-3"><a href="#cb55-3" aria-label="3"></a></span>
+<span id="cb55-4"><a href="#cb55-4" aria-label="4"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">6</span>))</span>
+<span id="cb55-5"><a href="#cb55-5" aria-label="5"></a>plt.scatter(tsne_result[PRE_FLOOD_IDX, <span class="dv">0</span>], tsne_result[PRE_FLOOD_IDX, <span class="dv">1</span>], color<span class="op">=</span><span class="st">'blue'</span>, label<span class="op">=</span><span class="st">'Pre-flood'</span>, s<span class="op">=</span><span class="dv">100</span>)</span>
+<span id="cb55-6"><a href="#cb55-6" aria-label="6"></a>plt.scatter(tsne_result[FLOOD_IDX, <span class="dv">0</span>], tsne_result[FLOOD_IDX, <span class="dv">1</span>], color<span class="op">=</span><span class="st">'red'</span>, label<span class="op">=</span><span class="st">'During flood'</span>, s<span class="op">=</span><span class="dv">100</span>)</span>
+<span id="cb55-7"><a href="#cb55-7" aria-label="7"></a>plt.scatter(tsne_result[CLOUDY_IDX, <span class="dv">0</span>], tsne_result[CLOUDY_IDX, <span class="dv">1</span>], color<span class="op">=</span><span class="st">'green'</span>, label<span class="op">=</span><span class="st">'Cloudy'</span>, s<span class="op">=</span><span class="dv">100</span>)</span>
+<span id="cb55-8"><a href="#cb55-8" aria-label="8"></a>plt.scatter(tsne_result[POST_FLOOD_IDX, <span class="dv">0</span>], tsne_result[POST_FLOOD_IDX, <span class="dv">1</span>], color<span class="op">=</span><span class="st">'orange'</span>, label<span class="op">=</span><span class="st">'Post-flood'</span>, s<span class="op">=</span><span class="dv">100</span>)</span>
+<span id="cb55-9"><a href="#cb55-9" aria-label="9"></a>plt.xlabel(<span class="st">'t-SNE Dimension 1'</span>)</span>
+<span id="cb55-10"><a href="#cb55-10" aria-label="10"></a>plt.ylabel(<span class="st">'t-SNE Dimension 2'</span>)</span>
+<span id="cb55-11"><a href="#cb55-11" aria-label="11"></a>plt.title(<span class="st">'t-SNE Projection of Clay Embeddings'</span>)</span>
+<span id="cb55-12"><a href="#cb55-12" aria-label="12"></a>plt.legend()</span>
+<span id="cb55-13"><a href="#cb55-13" aria-label="13"></a>plt.tight_layout()</span>
+<span id="cb55-14"><a href="#cb55-14" aria-label="14"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <section id="interpretation-clay-embeddings" class="level4">
@@ -1698,23 +1660,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="0bf9001d-f68a-44b1-88a5-3eb482c15a8b" class="cell">
 <details open="" class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb57-1"><a href="#cb57-1" aria-label="1"></a><span class="co"># Evaluate Clay's embeddings with the same test as Prithvi's:</span></span>
-<span id="cb57-2"><a href="#cb57-2" aria-label="2"></a><span class="co"># each image tested once, trained on the rest minus its neighboring dates</span></span>
-<span id="cb57-3"><a href="#cb57-3" aria-label="3"></a>clay_preds <span class="op">=</span> evaluate_loo(embeddings, labels)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-label="1"></a><span class="co"># Evaluate Clay's embeddings with the same test as Prithvi's:</span></span>
+<span id="cb56-2"><a href="#cb56-2" aria-label="2"></a><span class="co"># each image tested once, trained on the rest minus its neighboring dates</span></span>
+<span id="cb56-3"><a href="#cb56-3" aria-label="3"></a>clay_preds <span class="op">=</span> evaluate_loo(embeddings, labels)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="b295c600-47c8-4eed-9851-7f5a8633cd6d" class="cell">
 <details open="" class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a href="#cb58-1" aria-label="1"></a><span class="co"># True labels of the tested images (every image except the cloudy one)</span></span>
-<span id="cb58-2"><a href="#cb58-2" aria-label="2"></a>labels[[i <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(labels)) <span class="cf">if</span> i <span class="op">!=</span> CLOUD]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb57-1"><a href="#cb57-1" aria-label="1"></a><span class="co"># True labels of the tested images (every image except the cloudy one)</span></span>
+<span id="cb57-2"><a href="#cb57-2" aria-label="2"></a>labels[[i <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(labels)) <span class="cf">if</span> i <span class="op">!=</span> CLOUD]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div id="aa738688-45af-4111-8c05-88c859561edb" class="cell">
 <details open="" class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb59-1"><a href="#cb59-1" aria-label="1"></a><span class="co"># Predicted labels for the same images, in the same order</span></span>
-<span id="cb59-2"><a href="#cb59-2" aria-label="2"></a>clay_preds</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a href="#cb58-1" aria-label="1"></a><span class="co"># Predicted labels for the same images, in the same order</span></span>
+<span id="cb58-2"><a href="#cb58-2" aria-label="2"></a>clay_preds</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -1727,36 +1689,36 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="ee00be7b-85f7-4d5c-956a-5a1ea61b96c6" class="cell">
 <details open="" class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb60-1"><a href="#cb60-1" aria-label="1"></a><span class="co"># Embeddings from pre- and post-flood</span></span>
-<span id="cb60-2"><a href="#cb60-2" aria-label="2"></a>pre_event_embeddings <span class="op">=</span> embeddings[<span class="dv">0</span>:<span class="dv">5</span>]</span>
-<span id="cb60-3"><a href="#cb60-3" aria-label="3"></a>post_event_embeddings <span class="op">=</span> embeddings[<span class="dv">9</span>:]</span>
-<span id="cb60-4"><a href="#cb60-4" aria-label="4"></a></span>
-<span id="cb60-5"><a href="#cb60-5" aria-label="5"></a><span class="co"># Calculate pairwise distances between pre- and post-event embeddings</span></span>
-<span id="cb60-6"><a href="#cb60-6" aria-label="6"></a><span class="co"># This computes a matrix of distances between every pre-event embedding and every post-event embedding.</span></span>
-<span id="cb60-7"><a href="#cb60-7" aria-label="7"></a>distance_matrix <span class="op">=</span> pairwise_distances(pre_event_embeddings, post_event_embeddings)</span>
-<span id="cb60-8"><a href="#cb60-8" aria-label="8"></a><span class="co"># We're quantifying how much the embedding space has changed, assuming that semantic changes (like flooding) shift embeddings.</span></span>
-<span id="cb60-9"><a href="#cb60-9" aria-label="9"></a></span>
-<span id="cb60-10"><a href="#cb60-10" aria-label="10"></a><span class="co"># Get the average of the distance matrix</span></span>
-<span id="cb60-11"><a href="#cb60-11" aria-label="11"></a>avg_distance <span class="op">=</span> np.mean(distance_matrix)</span>
-<span id="cb60-12"><a href="#cb60-12" aria-label="12"></a><span class="bu">print</span>(<span class="ss">f"Average embedding distance between pre- and post-event: </span><span class="sc">{</span>avg_distance<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
-<span id="cb60-13"><a href="#cb60-13" aria-label="13"></a><span class="co"># One number representing how different the pre/post embeddings are overall.</span></span>
-<span id="cb60-14"><a href="#cb60-14" aria-label="14"></a></span>
-<span id="cb60-15"><a href="#cb60-15" aria-label="15"></a><span class="co"># Visualize the differences</span></span>
-<span id="cb60-16"><a href="#cb60-16" aria-label="16"></a>plt.imshow(distance_matrix, cmap<span class="op">=</span><span class="st">"viridis"</span>, aspect<span class="op">=</span><span class="st">"auto"</span>)</span>
-<span id="cb60-17"><a href="#cb60-17" aria-label="17"></a>plt.colorbar(label<span class="op">=</span><span class="st">"Embedding Distance"</span>)</span>
-<span id="cb60-18"><a href="#cb60-18" aria-label="18"></a>plt.title(<span class="st">"Pre- vs. Post-Event Embedding Distances"</span>)</span>
-<span id="cb60-19"><a href="#cb60-19" aria-label="19"></a>plt.xlabel(<span class="st">"Post-Event Embeddings"</span>)</span>
-<span id="cb60-20"><a href="#cb60-20" aria-label="20"></a>plt.ylabel(<span class="st">"Pre-Event Embeddings"</span>)</span>
-<span id="cb60-21"><a href="#cb60-21" aria-label="21"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb59-1"><a href="#cb59-1" aria-label="1"></a><span class="co"># Embeddings from pre- and post-flood</span></span>
+<span id="cb59-2"><a href="#cb59-2" aria-label="2"></a>pre_event_embeddings <span class="op">=</span> embeddings[<span class="dv">0</span>:<span class="dv">5</span>]</span>
+<span id="cb59-3"><a href="#cb59-3" aria-label="3"></a>post_event_embeddings <span class="op">=</span> embeddings[<span class="dv">9</span>:]</span>
+<span id="cb59-4"><a href="#cb59-4" aria-label="4"></a></span>
+<span id="cb59-5"><a href="#cb59-5" aria-label="5"></a><span class="co"># Calculate pairwise distances between pre- and post-event embeddings</span></span>
+<span id="cb59-6"><a href="#cb59-6" aria-label="6"></a><span class="co"># This computes a matrix of distances between every pre-event embedding and every post-event embedding.</span></span>
+<span id="cb59-7"><a href="#cb59-7" aria-label="7"></a>distance_matrix <span class="op">=</span> pairwise_distances(pre_event_embeddings, post_event_embeddings)</span>
+<span id="cb59-8"><a href="#cb59-8" aria-label="8"></a><span class="co"># We're quantifying how much the embedding space has changed, assuming that semantic changes (like flooding) shift embeddings.</span></span>
+<span id="cb59-9"><a href="#cb59-9" aria-label="9"></a></span>
+<span id="cb59-10"><a href="#cb59-10" aria-label="10"></a><span class="co"># Get the average of the distance matrix</span></span>
+<span id="cb59-11"><a href="#cb59-11" aria-label="11"></a>avg_distance <span class="op">=</span> np.mean(distance_matrix)</span>
+<span id="cb59-12"><a href="#cb59-12" aria-label="12"></a><span class="bu">print</span>(<span class="ss">f"Average embedding distance between pre- and post-event: </span><span class="sc">{</span>avg_distance<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb59-13"><a href="#cb59-13" aria-label="13"></a><span class="co"># One number representing how different the pre/post embeddings are overall.</span></span>
+<span id="cb59-14"><a href="#cb59-14" aria-label="14"></a></span>
+<span id="cb59-15"><a href="#cb59-15" aria-label="15"></a><span class="co"># Visualize the differences</span></span>
+<span id="cb59-16"><a href="#cb59-16" aria-label="16"></a>plt.imshow(distance_matrix, cmap<span class="op">=</span><span class="st">"viridis"</span>, aspect<span class="op">=</span><span class="st">"auto"</span>)</span>
+<span id="cb59-17"><a href="#cb59-17" aria-label="17"></a>plt.colorbar(label<span class="op">=</span><span class="st">"Embedding Distance"</span>)</span>
+<span id="cb59-18"><a href="#cb59-18" aria-label="18"></a>plt.title(<span class="st">"Pre- vs. Post-Event Embedding Distances"</span>)</span>
+<span id="cb59-19"><a href="#cb59-19" aria-label="19"></a>plt.xlabel(<span class="st">"Post-Event Embeddings"</span>)</span>
+<span id="cb59-20"><a href="#cb59-20" aria-label="20"></a>plt.ylabel(<span class="st">"Pre-Event Embeddings"</span>)</span>
+<span id="cb59-21"><a href="#cb59-21" aria-label="21"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>It might be helpful to look once more at the images chronologically ordered after visualizing the graph above.</p>
 <div id="36a0c0d9-2649-4cb9-a848-7dae2acad17d" class="cell">
 <details open="" class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb61-1"><a href="#cb61-1" aria-label="1"></a>stack.sel(band<span class="op">=</span>[<span class="st">"red"</span>, <span class="st">"green"</span>, <span class="st">"blue"</span>]).plot.imshow(</span>
-<span id="cb61-2"><a href="#cb61-2" aria-label="2"></a>    row<span class="op">=</span><span class="st">"time"</span>, rgb<span class="op">=</span><span class="st">"band"</span>, vmin<span class="op">=</span><span class="dv">0</span>, vmax<span class="op">=</span><span class="dv">2000</span>, col_wrap<span class="op">=</span><span class="dv">6</span></span>
-<span id="cb61-3"><a href="#cb61-3" aria-label="3"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb60-1"><a href="#cb60-1" aria-label="1"></a>stack.sel(band<span class="op">=</span>[<span class="st">"red"</span>, <span class="st">"green"</span>, <span class="st">"blue"</span>]).plot.imshow(</span>
+<span id="cb60-2"><a href="#cb60-2" aria-label="2"></a>    row<span class="op">=</span><span class="st">"time"</span>, rgb<span class="op">=</span><span class="st">"band"</span>, vmin<span class="op">=</span><span class="dv">0</span>, vmax<span class="op">=</span><span class="dv">2000</span>, col_wrap<span class="op">=</span><span class="dv">6</span></span>
+<span id="cb60-3"><a href="#cb60-3" aria-label="3"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
