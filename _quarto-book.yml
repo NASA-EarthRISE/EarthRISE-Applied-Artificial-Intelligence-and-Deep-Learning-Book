@@ -23,9 +23,9 @@ book:
     - part: "8. Fusion (coming soon)"
       chapters:
         - 08_Fusion/index.ipynb
-    - part: "9. Downscaling (coming soon)"
+    - part: "9. Downscaling"
       chapters:
-        - 09_Downscaling/index.ipynb
+        - 09_Downscaling/01__Physics_Guided_Thermal_Downscaling/notebooks/Physics_Guided_Thermal_Downscaling.ipynb
     - part: "10. Future of Deep Learning and Foundation Models"
       chapters:
         - 10_Future/01__Evaluating_Foundation_Models_Trained_with_Earth_Observation_Data/notebooks/Chapter_Practical_EOFM_Evaluation.ipynb

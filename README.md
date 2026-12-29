@@ -30,7 +30,8 @@ The NASA EarthRISE Project harnesses NASA Earth Action capabilities to deliver t
   * [6.2 Autoencoders for Studying Urban Heat](06_Eco_Process_Sim/02__Autoencoders_Urban_Heat/)
 * **7. Transfer Learning** *(coming soon)*
 * **8. Fusion** *(coming soon)*
-* **9. Downscaling** *(coming soon)*
+* **9. Downscaling**
+  * [9.1 Physics-Guided Deep Learning for Land Surface Temperature Downscaling](09_Downscaling/01__Physics_Guided_Thermal_Downscaling/)
 * **10. Future of Deep Learning and Foundation Models**
   * [10.1 Evaluating Foundation Models Trained with Earth Observation Data](10_Future/01__Evaluating_Foundation_Models_Trained_with_Earth_Observation_Data/)
   * [10.2 Comprehensive EOFM Benchmarking](10_Future/02__Comprehensive_EOFM_Benchmarking/)
